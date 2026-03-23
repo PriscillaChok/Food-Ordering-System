@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Ordering System</title>
+
+<!-- font awesome link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+<!-- css file link -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- favicon link -->
+<link rel="shortcut icon" href="images/favicon-32x32.png" type="image/x-icon">
+
+</head>
+<body>
+
+<!-- Header Section-->
+<header>
+
+    <a href="#" class="logo"><i class="fa-solid fa-burger"></i> BURGRILL</a>
+    
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+    </nav>
+
+    <div class="icons">
+        <div id="cart-btn" class="fa-solid fa-cart-shopping"></div>
+        <div id="menu-btn" class="fa-solid fa-bars"></div>
+    </div>
+
+    <div class="cart-items-container">
+        {% for c in cartitem%}
+        <form class="cart-item" method="POST" action="{% url 'delcart_contact' c.food %}">
+            {% csrf_token %}
+            <button type="submit"><i class="fa-solid fa-trash-can"></i></button>
+            <img src="{{ c.image}}" alt="">
+            <div class="item-content">
+                <h3>{{ c.FoodName}}</h3>
+                <div class="item-price">RM {{ c.Price}}</div>
+                <div class="quantity">Quantity: <span><input type="number" min="0" value="{{ c.quantity}}" readonly></span></div>
+            </div>
+        </form>
+        {% endfor %}
+        <a class="checkout-btn" href="{% url 'checkout' %}">Checkout Now</a>
+    </div>
+
+</header>
+<!--Contact Us Page-->
+<section class="contact" id="contact-page">
+
+    <div class="contact-content">
+        <h2 class="contact-title">Contact Us</h2>
+
+        <div class="row">
+            <div class="column">
+                <div class="contact-info">
+                    <h3>ADDRESS</h3>
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        5, Taman Teknologi, KL, 57000
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-phone"></i>
+                        (03) 1234 5678
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-envelope"></i>
+                        burgrill@restaurant.com
+                    </p>
+                    <br>
+                    <h3>WORKING HOURS</h3>
+                    <p>10.00am to 10.00pm on Weekdays</p>
+                    <p>10.00am to 12.00am on Weekends</p>
+                </div>   
+
+                <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3984.146627454418!2d101.69837271454188!3d3.0554056977749577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc4abb795025d9%3A0x1c37182a714ba968!2sAsia%20Pacific%20University%20of%20Technology%20%26%20Innovation%20(APU)!5e0!3m2!1sen!2smy!4v1656049631336!5m2!1sen!2smy" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>                </div>
+            
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script src="{% static 'script.js' %}"></script>      
+</body>
+</html>

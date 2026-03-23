@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Ordering System</title>
+
+<!-- font awesome link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+<!-- css file link -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- favicon link -->
+<link rel="shortcut icon" href="images/favicon-32x32.png" type="image/x-icon">
+
+</head>
+<body>
+
+<!-- Header Section-->
+<header>
+
+    <a href="#" class="logo"><i class="fa-solid fa-burger"></i> BURGRILL</a>
+    
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+    </nav>
+
+    <div class="icons">
+        <div id="cart-btn" class="fa-solid fa-cart-shopping"></div>
+        <div id="menu-btn" class="fa-solid fa-bars"></div>
+    </div>
+
+    <div class="cart-items-container">
+        {% for c in cartitem%}
+        <form class="cart-item" method="POST" action="{% url 'delcart_checkout' c.food %}">
+            {% csrf_token %}
+            <button type="submit"><i class="fa-solid fa-trash-can"></i></button>
+            <img src="{{ c.image}}" alt="">
+            <div class="item-content">
+                <h3>{{ c.FoodName}}</h3>
+                <div class="item-price">RM {{ c.Price}}</div>
+                <div class="quantity">Quantity: <span><input type="number" min="0" value="{{ c.quantity}}" readonly></span></div>
+            </div>
+        </form>
+        {% endfor %}
+        <a class="checkout-btn" href="{% url 'checkout' %}">Checkout Now</a>
+    </div>
+
+</header>
+
+<!--Order Summary Page-->
+<section class="shopping-cart" id="cart-page">
+
+    <div class="cart-container">
+        <div class="cart-header">
+            <h2>Order Summary</h2>
+            <a class="add-item" href="{% url 'menu' %}">Add Item</a>
+        </div>
+        {% for c in cartitem%}
+        <div class="cart-items">
+            <div class="cart-info">
+                <h3 class="food-name">{{ c.FoodName}}</h3>
+                <h5 class="unit-price">RM {{ c.Price}}</h5>
+            </div>
+                <form class="quantity" method="POST" action="{% url 'checkout_plus' c.food %}">
+                    {% csrf_token %}
+                    <button class="minus-btn fa-solid fa-circle-minus" type="submit" name="minus" value="minus"></button>
+                    <input type="text" name="name" value="{{ c.quantity}}" readonly>
+                    <button class="plus-btn fa-solid fa-circle-plus" type="submit" name="plus" value="plus"></button>
+                </form>
+            <form class="total-price"  method="POST" action="{% url 'delcart_checkout' c.food %}">
+                {% csrf_token %}
+                <h3>RM {{c.total_price}}</h3>
+                <button type="submit" class="remove-btn">Remove</button>
+            </form>
+        </div>
+        {% endfor %}
+        {% comment %} <div class="cart-items">
+            <div class="cart-info">
+                <h3 class="food-name">CheeseBurger</h3>
+                <h5 class="unit-price">RM 9.99</h5>
+            </div>
+            <div class="quantity">
+                <button class="minus-btn fa-solid fa-circle-minus" type="button" name="button"></button>
+                <input type="text" name="name" value="1">
+                <button class="plus-btn fa-solid fa-circle-plus" type="button" name="button"></button>
+            </div>
+            <div class="total-price">
+                <h3>RM9.99</h3>
+                <button class="remove-btn" type="button" name="button">Remove</button>
+            </div>
+        </div>
+        <div class="cart-items">
+            <div class="cart-info">
+                <h3 class="food-name">CheeseBurger</h3>
+                <h5 class="unit-price">RM 9.99</h5>
+            </div>
+            <div class="quantity">
+                <button class="minus-btn fa-solid fa-circle-minus" type="button" name="button"></button>
+                <input type="text" name="name" value="1">
+                <button class="plus-btn fa-solid fa-circle-plus" type="button" name="button"></button>
+            </div>
+            <div class="total-price">
+                <h3>RM9.99</h3>
+                <button class="remove-btn" type="button" name="button">Remove</button>
+            </div>
+        </div> {% endcomment %}
+    </div>
+
+    <Form class="details-container" method="GET" action="{% url 'done_checkout'%}">
+        <div class="personal-info-container">
+            <h2>Personal Information</h2>
+                <div class="method">
+                    <div class="dinein">
+                        <input class="checkbox" type="checkbox" name="dinein" id="dinein">
+                        <label for="dinein">Dine In</label>
+                    </div>
+                    <div class="takeaway">
+                        <input class="checkbox" type="checkbox" name="takeaway" id="takeaway">
+                        <label for="takeaway">Takeaway</label>
+                    </div>
+                </div>
+                <div class="details">
+                    <label for="name">Name: </label>
+                    <input type="text" name="name" id="name" required> <br>
+                    <label for="email">Email: </label>
+                    <input type="text" name="email" id="email" required> <br>
+                    <label for="tableno">Table No: </label>
+                    <select id="tableno" name="tableno">
+                        <option selected="tableno" disabled>Select Table No</option>
+                        <option value="T01">T01</option>
+                        <option value="T02">T02</option>
+                        <option value="T03">T03</option>
+                        <option value="T04">T04</option>
+                        <option value="T05">T05</option>
+                    </select> <br>
+                    <label for="comments">Comments: </label>
+                    <textarea id="comments" name="comments" rows="5" cols="50" required></textarea>
+                </div>
+        </div>
+        <div class="payment-summary">
+            <h2>Purchase</h2>
+            {% for c in checkout_cart_subtotal%}
+            <div class="payment-details">
+                <input type="hidden" name="Subtotal" value="{{c.subtotal}}"/>
+                <p>Subtotal: <span>RM {{c.subtotal}}</span></p>
+                <input type="hidden" class="tax" name="Tax"  value="{{ c.subtotal_tax }}"/>
+                <p class="tax">Tax (10%): <span>RM {{ c.subtotal_tax }}</span></p>  
+                <div id="line"><hr /></div>
+                <input type="hidden" class="total" name="total" value="{{ c.subtotal_after_tax }}"/>
+                <p class="total">Total: <span>RM {{ c.subtotal_after_tax }}</span></p>
+            </div>
+            {% endfor %}
+            <div class="order-progress">
+                <button type="submit" name="continue"><a class="proceed" >Continue Ordering</a></button>
+                <button type="submit" name="proceed"><a class="proceed" >Place Order</a></button>
+            </div>
+        </div>
+    </Form>
+    
+
+</section>
+
+<script src="{% static 'script.js' %}"></script>     
+</body>
+</html>

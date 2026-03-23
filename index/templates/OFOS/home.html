@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Ordering System</title>
+
+<!-- font awesome link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+<!-- css file link -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- favicon link -->
+<link rel="shortcut icon" href="{% static 'images/favicon-32x32.png' %}" type="image/x-icon">
+
+</head>
+<body>
+
+<!-- Header Section-->
+<header>
+
+    <a href="#" class="logo"><i class="fa-solid fa-burger"></i> BURGRILL</a>
+    
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+    </nav>
+
+    <div class="icons">
+        <div id="cart-btn" class="fa-solid fa-cart-shopping"></div>
+        <div id="menu-btn" class="fa-solid fa-bars"></div>
+    </div>
+
+    <div class="cart-items-container">
+        {% for c in cartitem%}
+        <form class="cart-item" method="POST" action="{% url 'delcart_home' c.food %}">
+            {% csrf_token %}
+            <button type="submit"><i class="fa-solid fa-trash-can"></i></button>
+            <img src="{{ c.image}}" alt="">
+            <div class="item-content">
+                <h3>{{ c.FoodName}}</h3>
+                <div class="item-price">RM {{ c.Price}}</div>
+                <div class="quantity">Quantity: <span><input type="number" min="0" value="{{ c.quantity}}" readonly></span></div>
+            </div>
+        </form>
+        {% endfor %}
+        <a class="checkout-btn" href="{% url 'checkout' %}">Checkout Now</a>
+    </div>
+
+</header>
+
+
+<!--Home Page-->
+<section class="home" id="'home-page">
+    <div class="home-content">
+        <h2>My Grill My Rules</h2>
+        <a href="{% url 'menu' %}" class="btn">ORDER NOW</a>
+    </div>
+</section>
+
+<script src="{% static 'script.js' %}"></script>    
+</body>
+</html>

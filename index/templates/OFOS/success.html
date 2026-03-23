@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Ordering System</title>
+
+<!-- font awesome link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+<!-- css file link -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- favicon link -->
+<link rel="shortcut icon" href="images/favicon-32x32.png" type="image/x-icon">
+
+</head>
+<body>
+
+<!-- Header Section-->
+<header>
+
+    <a href="#" class="logo"><i class="fa-solid fa-burger"></i> BURGRILL</a>
+    
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+    </nav>
+
+    <div class="icons">
+        <div id="cart-btn" class="fa-solid fa-cart-shopping"></div>
+        <div id="menu-btn" class="fa-solid fa-bars"></div>
+    </div>
+
+    <div class="cart-items-container">
+        <div class="cart-item">
+            <span><i class="fa-solid fa-trash-can"></i></span>
+            <img src="{% static 'images/carbonara.png' %}" alt="">
+            <div class="item-content">
+                <h3>Spaghetti Carbonara</h3>
+                <div class="item-price">RM 29.90</div>
+                <div class="quantity">Quantity: <span><input type="number" min="0" value="1"></span></div>
+            </div>
+        </div>
+        <div class="cart-item">
+            <span><i class="fa-solid fa-trash-can"></i></span>
+            <img src="{% static 'images/mushroom-soup.png' %}" alt="">
+            <div class="item-content">
+                <h3>Mushroom Soup</h3>
+                <div class="item-price">RM 29.90</div>
+                <div class="quantity">Quantity: <span><input type="number" min="0" value="1"></span></div>
+            </div>
+        </div>
+        <div class="cart-item">
+            <span><i class="fa-solid fa-trash-can"></i></span>
+            <img src="{% static 'images/lemonade.png' %}" alt="">
+            <div class="item-content">
+                <h3>Niubility Lemonade</h3>
+                <div class="item-price">RM 12.90</div>
+                <div class="quantity">Quantity: <span><input type="number" min="0" value="1"></span></div>
+            </div>
+        </div>
+        <a class="checkout-btn" href="{% url 'cart' %}">Checkout Now</a>
+    </div>
+
+</header>
+
+<section class="success" id="success-page">
+    <div class="tick-animation"> 
+        <svg class="checkmark" height="170" width="170" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52"> 
+            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/> 
+            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+    </div>
+    <div class="order-info">
+        <div class="successful">
+            <h1>Order Successful!</h1>
+            <h2>Please Pay at the Counter. Thanks!</h2>
+        </div>
+        <div class="info">
+            <h3>Order ID: <span>#F{{pk}}</span></h3>
+            <h3>Table No: <span>{{ done_checkout.tableno}}</span></h3>
+            <h3>Date & Time: <span>{{ datetime}}</span></h3>
+        </div>
+        
+    </div>
+    
+</section>
+
+
+<script src="{% static 'script.js' %}"></script>    
+</body>
+
+
+
+</html>

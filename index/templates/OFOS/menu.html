@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Ordering System</title>
+
+<!-- font awesome link -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+
+<!-- css file link -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- favicon link -->
+<link rel="shortcut icon" href="images/favicon-32x32.png" type="image/x-icon">
+
+</head>
+<body>
+
+<!-- Header Section-->
+<header>
+
+    <a href="#" class="logo"><i class="fa-solid fa-burger"></i> BURGRILL</a>
+    
+    <nav class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+    </nav>
+
+    <div class="icons">
+        <div id="cart-btn" class="fa-solid fa-cart-shopping"></div>
+        <div id="menu-btn" class="fa-solid fa-bars"></div>
+    </div>
+
+    <div class="cart-items-container">
+        {% for c in cartitem%}
+        <form class="cart-item" method="POST" action="{% url 'delcart' c.food %}">
+            {% csrf_token %}
+            <button type="submit"><i class="fa-solid fa-trash-can"></i></button>
+            <img src="{{ c.image}}" alt="">
+            <div class="item-content">
+                <h3>{{ c.FoodName}}</h3>
+                <div class="item-price">RM {{ c.Price}}</div>
+                <div class="quantity">Quantity: <span><input type="number" min="0" value="{{ c.quantity}}" readonly></span></div>
+            </div>
+        </form>
+        {% endfor %}
+        <a class="checkout-btn" href="{% url 'checkout' %}">Checkout Now</a>
+    </div>
+
+</header>
+
+<!--Menu Page-->
+<section class="menu" id="menu-page">
+    <div class="menu-banner">
+        <img src="{% static 'images/food-banner.png' %}" alt="">
+    </div>
+    <div class="menu-content">
+        <h2 class="menu-title">Our Menu</h2>
+        <div class="food-category">
+            {% for o in category%}
+            <form method="POST" action="{% url 'menu_filter' o.id %}">
+                {% csrf_token %}
+            <button type="submit"><a>{{o.category}}</a></button>
+            </form>
+            {% endfor %}
+        </div>
+        <div class="food-menu-container">
+            {% for f in food%}
+        <form class="food-menu-item" method="POST" action="{% url 'addcart' f.id %}">
+                {% csrf_token %}
+                <img src="{{f.image}}" alt="">
+                <div class="food-description">
+                    <h3>{{f.FoodName}}</h3>
+                    <p class="desc">{{f.description}}</p>
+                    <p>RM {{ f.Price }}</p>
+                    <input class="addtocart-btn" type="submit" value="Add to Cart">
+                </div>
+        </form>
+            {% endfor %}
+            {% comment %} <div class="food-menu-item">
+                <img src="images/fishnchips.png" alt="">
+                <div class="food-description">
+                    <h3>Fish & Chips</h3>
+                    <p class="desc">Deep fried fish fillet, served with coleslaw, fries & tar tar sauce</p>
+                    <p>RM 29.90</p>
+                    <a href="" class="addtocart-btn">ADD TO CART</a>
+                </div>
+            </div>
+            <div class="food-menu-item">
+                <img src="images/potato-salad.png" alt="">
+                <div class="food-description">
+                    <h3>Potato Salad</h3>
+                    <p class="desc">Boiled potato with diced onion, bacon, rosemary & cheese</p>
+                    <p>RM 15.90</p>
+                    <a href="" class="addtocart-btn">ADD TO CART</a>
+                </div>
+            </div>
+            <div class="food-menu-item">
+                <img src="images/mushroom-soup.png" alt="">
+                <div class="food-description">
+                    <h3>Mushroom Soup</h3>
+                    <p class="desc">Served with garlic bread</p>
+                    <p>RM 15.90</p>
+                    <a href="" class="addtocart-btn">ADD TO CART</a>
+                </div>
+            </div>
+            <div class="food-menu-item">
+                <img src="images/burger1.png" alt="">
+                <div class="food-description">
+                    <h3>Cheeseburger</h3>
+                    <p class="desc">Topped with ground beef, cheddar, mozarella, lettuce and tomato</p>
+                    <p>RM 29.90</p>
+                    <a href="" class="addtocart-btn">ADD TO CART</a>
+                </div>
+            </div>
+            <div class="food-menu-item">
+                <img src="images/carbonara.png" alt="">
+                <div class="food-description">
+                    <h3>Spaghetti Carbonara</h3>
+                    <p class="desc">Cream sauce, pancetta bacon, egg and parmesan cheese</p>
+                    <p>RM 29.90</p>
+                    <a href="" class="addtocart-btn">ADD TO CART</a>
+                </div>
+            </div>
+            <div class="food-menu-item">
+                <img src="images/matcha-latte.png" alt="">
+                <div class="food-description">
+                    <h3>Signature Matcha Latte</h3>
+                    <p class="desc">Tea-based beverage combining green matcha tea powder and milk</p>
+                    <p>RM 12.90</p>
+                    <a href="" class="addtocart-btn">ADD TO CART</a>
+                </div>
+            </div>
+            <div class="food-menu-item">
+                <img src="images/lemonade.png" alt="">
+                <div class="food-description">
+                    <h3>Niubility Lemonade</h3>
+                    <p class="desc">Antioxidant juice blend with lemonade, apple, pear, and cucumber.</p>
+                    <p>RM 12.90</p>
+                    <a href="" class="addtocart-btn">ADD TO CART</a>
+                </div>
+            </div>
+            <div class="food-menu-item">
+                <img src="images/sangria-drink.png" alt="">
+                <div class="food-description">
+                    <h3>Red Neck Sangria</h3>
+                    <p class="desc">4 Ounces Of Red Wine, 1 Oz Triple Sec, Orange Juice And 7up.</p>
+                    <p>RM 20.90</p>
+                    <a href="" class="addtocart-btn">ADD TO CART</a>
+                </div>
+            </div> {% endcomment %}
+        </div>
+    </div>
+    
+</section>
+
+<script src="{% static 'script.js' %}"></script>      
+</body>
+</html>
